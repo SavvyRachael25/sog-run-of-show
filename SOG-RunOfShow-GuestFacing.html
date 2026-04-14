@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run of Show — Shoulders of Giants: Dr. Michael Morris</title>
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --card: #FFFFFF;
+    --border: #E8E4DF;
+    --gold: #9A7B4F;
+    --gold-light: rgba(154,123,79,0.08);
+    --gold-mid: rgba(154,123,79,0.15);
+    --text: #1A1A1A;
+    --dim: #6B6560;
+    --mid: #4A4540;
+    --green: #2D7A4F;
+    --green-light: rgba(45,122,79,0.08);
+    --blue: #2563EB;
+    --blue-light: rgba(37,99,235,0.08);
+    --purple: #7C3AED;
+    --purple-light: rgba(124,58,237,0.08);
+    --coral: #D97706;
+    --coral-light: rgba(217,119,6,0.08);
+    --rose: #DC2626;
+    --rose-light: rgba(220,38,38,0.08);
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif;
+    --serif: 'Georgia', serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); padding: 0; max-width: 720px; margin: 0 auto; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  .header { text-align: center; padding: 2rem 1.5rem 1.25rem; border-bottom: 2px solid var(--gold); }
+  .header .badge { display: inline-block; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); background: var(--gold-light); padding: 0.3rem 1rem; border-radius: 20px; font-weight: 700; margin-bottom: 0.75rem; }
+  .header h1 { font-family: var(--serif); font-size: 1.5rem; font-weight: normal; color: var(--text); margin-bottom: 0.2rem; }
+  .header h2 { font-family: var(--serif); font-size: 1rem; font-weight: normal; color: var(--gold); font-style: italic; }
+  .header .details { font-size: 0.78rem; color: var(--dim); margin-top: 0.6rem; line-height: 1.7; }
+
+  /* TABS */
+  .tab-bar { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); background: #fff; position: sticky; top: 0; z-index: 10; -webkit-overflow-scrolling: touch; }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn { flex-shrink: 0; padding: 0.75rem 1.1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; color: var(--dim); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .tab-btn:hover { color: var(--text); background: var(--gold-light); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .tab-content { display: none; padding: 1.5rem; }
+  .tab-content.active { display: block; }
+
+  /* SHARED STYLES */
+  .section-label { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 0.75rem; margin-top: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+  .section-label:first-child { margin-top: 0; }
+
+  .seg { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+  .seg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+  .seg-title { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+  .seg-time { font-size: 0.7rem; color: var(--dim); background: var(--gold-light); padding: 0.2rem 0.6rem; border-radius: 10px; font-weight: 600; }
+  .seg p { font-size: 0.85rem; color: var(--mid); margin-top: 0.3rem; }
+  .seg .on-camera { font-size: 0.72rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.5rem; }
+
+  .people { display: grid; gap: 0.25rem; }
+  .person { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .person:last-child { border-bottom: none; }
+  .person-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .person-name { font-weight: 600; font-size: 0.85rem; }
+  .person-role { font-size: 0.78rem; color: var(--dim); }
+
+  .note-box { background: var(--gold-light); border: 1px solid var(--gold-mid); border-radius: 10px; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+  .note-box h4 { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 0.4rem; }
+  .note-box p { font-size: 0.82rem; color: var(--mid); }
+
+  /* QUESTION CARDS */
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; border-left: 3px solid var(--gold); }
+  .q-card .q-num { font-size: 0.65rem; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+  .q-card .q-text { font-size: 0.92rem; color: var(--text); font-weight: 500; line-height: 1.6; }
+  .q-card .q-note { font-size: 0.8rem; color: var(--dim); margin-top: 0.4rem; font-style: italic; }
+
+  .q-card.accent-green { border-left-color: var(--green); }
+  .q-card.accent-blue { border-left-color: var(--blue); }
+  .q-card.accent-purple { border-left-color: var(--purple); }
+  .q-card.accent-coral { border-left-color: var(--coral); }
+  .q-card.accent-rose { border-left-color: var(--rose); }
+
+  .who-banner { background: var(--gold-light); border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .who-banner .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .who-banner span { font-size: 0.78rem; font-weight: 600; color: var(--mid); }
+
+  footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border); }
+  footer p { font-size: 0.72rem; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">Shoulders of Giants</div>
+  <h1>Legacy Session: Dr. Michael Morris</h1>
+  <h2>Run of Show</h2>
+  <div class="details">
+    Tuesday, April 14, 2026<br>
+    Vantage Studios, Floor 76, Columbia Tower Club, Seattle<br>
+    Engineer: Evan &nbsp;|&nbsp; Producer: Rachael Barclay
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+  <button class="tab-btn" onclick="showTab('seg1')">1. SOG Story</button>
+  <button class="tab-btn" onclick="showTab('seg2')">2. Dr. Morris</button>
+  <button class="tab-btn" onclick="showTab('seg3')">3. On Ramp</button>
+  <button class="tab-btn" onclick="showTab('seg4')">4. Community</button>
+  <button class="tab-btn" onclick="showTab('seg5')">5. Promo</button>
+</div>
+
+<!-- ═══════════ OVERVIEW TAB ═══════════ -->
+<div id="overview" class="tab-content active">
+
+  <div class="section-label">Today's Participants</div>
+  <div class="people">
+    <div class="person">
+      <div class="person-dot" style="background:var(--green)"></div>
+      <div>
+        <div class="person-name">Dr. Michael Morris</div>
+        <div class="person-role">Featured Giant — Notre Dame / Urban Poverty Business Initiative / Seattle U On Ramp</div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="person-dot" style="background:var(--blue)"></div>
+      <div>
+        <div class="person-name">Mike Flynn</div>
+        <div class="person-role">Lead Interviewer</div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="person-dot" style="background:var(--coral)"></div>
+      <div>
+        <div class="person-name">Katrina Romatowski</div>
+        <div class="person-role">Shoulders of Giants — On Camera</div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="person-dot" style="background:var(--purple)"></div>
+      <div>
+        <div class="person-name">Peter Rowan, PhD</div>
+        <div class="person-role">Executive Director, Innovation &amp; Entrepreneurship Center, Seattle University</div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="person-dot" style="background:var(--purple)"></div>
+      <div>
+        <div class="person-name">Janie Ng</div>
+        <div class="person-role">Seattle University — On Ramp Program Coordinator</div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="person-dot" style="background:var(--gold)"></div>
+      <div>
+        <div class="person-name">Rachael Barclay</div>
+        <div class="person-role">Producer / Director</div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="person-dot" style="background:#999"></div>
+      <div>
+        <div class="person-name">Evan</div>
+        <div class="person-role">Audio / Video Engineer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Segment Order</div>
+
+  <div class="seg">
+    <div class="seg-head">
+      <div class="seg-title">1. The Shoulders of Giants Story</div>
+      <div class="seg-time">~10–15 min</div>
+    </div>
+    <p>The origin and vision of Shoulders of Giants — what it is, why it exists, and why Dr. Morris was chosen as the next Giant.</p>
+    <div class="on-camera">Katrina + Mike</div>
+  </div>
+
+  <div class="seg">
+    <div class="seg-head">
+      <div class="seg-title">2. Dr. Michael Morris — The Interview</div>
+      <div class="seg-time">~25–30 min</div>
+    </div>
+    <p>The main conversation. Dr. Morris's story, the Urban Poverty Business Initiative, the 80-step system, his global impact, and On Ramp at Seattle U.</p>
+    <div class="on-camera">Mike + Dr. Morris</div>
+  </div>
+
+  <div class="seg">
+    <div class="seg-head">
+      <div class="seg-title">3. On Ramp &amp; Seattle University</div>
+      <div class="seg-time">~10–12 min</div>
+    </div>
+    <p>The Seattle U story — how On Ramp runs, the Innovation &amp; Entrepreneurship Center, and how Dr. Morris's work lives at the university.</p>
+    <div class="on-camera">Peter + Janie (Dr. Morris may join)</div>
+  </div>
+
+  <div class="seg">
+    <div class="seg-head">
+      <div class="seg-title">4. Community Impact Conversation</div>
+      <div class="seg-time">~5–10 min</div>
+    </div>
+    <p>What entrepreneurship access means in real communities. Time permitting.</p>
+    <div class="on-camera">Katrina + Dr. Morris</div>
+  </div>
+
+  <div class="seg">
+    <div class="seg-head">
+      <div class="seg-title">5. October 10 Promo Moment</div>
+      <div class="seg-time">~5 min</div>
+    </div>
+    <p>A clean clip for Shoulders of Giants event marketing. Why the audience should be in the room on October 10.</p>
+    <div class="on-camera">Group or individual — Rachael will direct</div>
+  </div>
+
+  <div class="note-box">
+    <h4>Good to Know</h4>
+    <p><strong>Rachael is producing today</strong> — she'll direct segments and cue transitions from behind the scenes. Evan is handling all audio and video.</p>
+    <p style="margin-top:0.4rem;"><strong>Segments are flexible.</strong> We'll move through them in order, but if a conversation is flowing, we'll let it breathe. Rachael will signal when to transition.</p>
+    <p style="margin-top:0.4rem;"><strong>Be yourself.</strong> This isn't scripted. The questions are starting points, not a script. The best moments come from being natural and honest.</p>
+    <p style="margin-top:0.4rem;"><strong>When you're not on camera,</strong> please keep background noise to a minimum.</p>
+  </div>
+</div>
+
+<!-- ═══════════ SEG 1: SOG STORY ═══════════ -->
+<div id="seg1" class="tab-content">
+
+  <div class="who-banner">
+    <div class="dot" style="background:var(--coral)"></div>
+    <span>Katrina + Mike &nbsp;|&nbsp; ~10–15 min</span>
+  </div>
+
+  <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;">The origin story of Shoulders of Giants and why Dr. Morris is the next Giant. This is the clip that introduces people to SOG and markets the October 10 event.</p>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 1</div>
+    <div class="q-text">"What is Shoulders of Giants? For someone who's never heard of it — what are we building and why does it matter?"</div>
+    <div class="q-note">The elevator pitch. This clip needs to stand alone as an intro to the series.</div>
+  </div>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 2</div>
+    <div class="q-text">"How did Shoulders of Giants start? What was the moment or the conversation that made you say — we need to do this?"</div>
+    <div class="q-note">The origin story. Let it be personal.</div>
+  </div>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 3</div>
+    <div class="q-text">"What makes someone a 'Giant'? What are you looking for when you choose who to feature?"</div>
+    <div class="q-note">This sets up why Dr. Morris was chosen.</div>
+  </div>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 4</div>
+    <div class="q-text">"So — why Dr. Michael Morris? When you learned about his work, what made you say: this is our next Giant?"</div>
+    <div class="q-note">The bridge to the main interview. Let them sell the audience on why they should care about this man.</div>
+  </div>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 5</div>
+    <div class="q-text">"October 10, Seattle University. What should people expect when they walk into that room?"</div>
+    <div class="q-note">The promo moment. Paint the picture of the live event.</div>
+  </div>
+</div>
+
+<!-- ═══════════ SEG 2: DR. MORRIS INTERVIEW ═══════════ -->
+<div id="seg2" class="tab-content">
+
+  <div class="who-banner">
+    <div class="dot" style="background:var(--blue)"></div>
+    <span>Mike interviews Dr. Morris &nbsp;|&nbsp; ~25–30 min</span>
+  </div>
+
+  <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;">The centerpiece of the session. Dr. Morris's story, his life's work, and the legacy he's building. Mike — these are starting points. Follow your instincts.</p>
+
+  <div class="section-label" style="margin-top:0;">The Man</div>
+
+  <div class="q-card accent-green">
+    <div class="q-num">Question 1</div>
+    <div class="q-text">"Take me back — before Notre Dame, before the McKenna Center, before the 80 steps. What was the moment you realized the way we teach entrepreneurship was broken?"</div>
+    <div class="q-note">Go for the human answer, not the academic one. A face, a moment, a feeling.</div>
+  </div>
+
+  <div class="q-card accent-green">
+    <div class="q-num">Question 2</div>
+    <div class="q-text">"You built three university entrepreneurship programs ranked in the national top 10. That's an extraordinary academic career. But at some point you turned your focus to people who will never set foot in a university. What happened?"</div>
+    <div class="q-note">The tension is the story. He won the game, then changed the game.</div>
+  </div>
+
+  <div class="q-card accent-green">
+    <div class="q-num">Question 3</div>
+    <div class="q-text">"Tell me about a specific person who came in with nothing — no savings, no business plan, no network — just adversity and a dream. What happened to them?"</div>
+    <div class="q-note">The emotional anchor. A name, a face, a transformation.</div>
+  </div>
+
+  <div class="section-label">The System</div>
+
+  <div class="q-card accent-blue">
+    <div class="q-num">Question 4</div>
+    <div class="q-text">"You broke the entrepreneurship journey into 80 steps. Not 'follow your passion' — 80 specific, concrete steps. Why 80? And why a map instead of motivation?"</div>
+    <div class="q-note">This is the core intellectual contribution. The clip that gets shared by every educator and entrepreneur.</div>
+  </div>
+
+  <div class="q-card accent-blue">
+    <div class="q-num">Question 5</div>
+    <div class="q-text">"Someone watching this right now is working two jobs and has a business idea they think about at 2 a.m. If they walked into your program tomorrow — what happens to them over six weeks?"</div>
+    <div class="q-note">Make it real. Walk the viewer through the experience.</div>
+  </div>
+
+  <div class="q-card accent-blue">
+    <div class="q-num">Question 6</div>
+    <div class="q-text">"400+ graduates in South Bend alone. 38 cities. When you watch someone go from 'I don't think I'm allowed to want this' to 'I own a business' — what does that moment look like?"</div>
+    <div class="q-note">The transformation. How someone's posture changes, how they introduce themselves differently.</div>
+  </div>
+
+  <div class="section-label">Global &amp; Seattle</div>
+
+  <div class="q-card accent-purple">
+    <div class="q-num">Question 7</div>
+    <div class="q-text">"You've been running entrepreneurship programs in South African townships since 1998. Twenty-eight years. What have those communities taught you about entrepreneurship that America still doesn't understand?"</div>
+    <div class="q-note">Flip it — he's the teacher in America, the student in South Africa.</div>
+  </div>
+
+  <div class="q-card accent-purple">
+    <div class="q-num">Question 8</div>
+    <div class="q-text">"Now you're here in Seattle with On Ramp at Seattle U. This city has Amazon, Microsoft, Boeing — and some of the fastest-growing income inequality in the country. What does entrepreneurship for the underserved look like in a city that worships tech billionaires?"</div>
+    <div class="q-note">Bring it home. Seattle is right behind him in the shot.</div>
+  </div>
+
+  <div class="section-label">The Big Ones</div>
+
+  <div class="q-card accent-rose">
+    <div class="q-num">Question 9</div>
+    <div class="q-text">"What's the biggest lie the world tells people about who gets to start a business?"</div>
+    <div class="q-note">The scroll-stopper. Whatever he says here is the clip.</div>
+  </div>
+
+  <div class="q-card accent-rose">
+    <div class="q-num">Question 10</div>
+    <div class="q-text">"If you could fix one systemic thing about the way America thinks about entrepreneurship — one thing that would change everything for the people who've been locked out — what would it be?"</div>
+    <div class="q-note">Let him go structural. This is the clip that gets shared with "everyone needs to hear this."</div>
+  </div>
+</div>
+
+<!-- ═══════════ SEG 3: ON RAMP ═══════════ -->
+<div id="seg3" class="tab-content">
+
+  <div class="who-banner">
+    <div class="dot" style="background:var(--purple)"></div>
+    <span>Peter + Janie (Dr. Morris may join) &nbsp;|&nbsp; ~10–12 min</span>
+  </div>
+
+  <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;">The Seattle University and On Ramp story. This content serves double duty — it's Shoulders of Giants content AND institutional content for Seattle U's marketing, donor outreach, and program recruitment.</p>
+
+  <div class="q-card accent-purple">
+    <div class="q-num">Question 1</div>
+    <div class="q-text">"For someone who's never heard of On Ramp — what is it, who is it for, and what happens when someone goes through the program?"</div>
+    <div class="q-note">The clean explainer. This clip goes on the program page.</div>
+  </div>
+
+  <div class="q-card accent-purple">
+    <div class="q-num">Question 2</div>
+    <div class="q-text">"How does Dr. Morris's work — the Urban Poverty Business Initiative, the 80 steps — connect to what Seattle University is building through the Innovation and Entrepreneurship Center?"</div>
+    <div class="q-note">Peter can speak to the academic partnership and institutional vision.</div>
+  </div>
+
+  <div class="q-card accent-purple">
+    <div class="q-num">Question 3</div>
+    <div class="q-text">"Who are the people coming through On Ramp? What does a typical participant look like — and what do they walk away with?"</div>
+    <div class="q-note">Janie can speak to the real people. Specifics matter for recruitment and donor clips.</div>
+  </div>
+
+  <div class="q-card accent-purple">
+    <div class="q-num">Question 4</div>
+    <div class="q-text">"What does success look like? Can you share what's happened for people who've gone through the program?"</div>
+    <div class="q-note">Outcomes and impact. This is the donor/grant clip — "this is what your support makes possible."</div>
+  </div>
+
+  <div class="q-card accent-purple">
+    <div class="q-num">Question 5</div>
+    <div class="q-text">"Someone watching this is in Seattle and wants to get involved — either as a participant, a mentor, or a supporter. How do they start?"</div>
+    <div class="q-note">Direct call to action. This is the recruitment clip.</div>
+  </div>
+</div>
+
+<!-- ═══════════ SEG 4: COMMUNITY IMPACT ═══════════ -->
+<div id="seg4" class="tab-content">
+
+  <div class="who-banner">
+    <div class="dot" style="background:var(--coral)"></div>
+    <span>Katrina + Dr. Morris &nbsp;|&nbsp; ~5–10 min</span>
+  </div>
+
+  <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;">A conversation about what happens when people who were told "no" finally get access. Keep it natural — Katrina is authentic on camera, just let her react and engage.</p>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 1</div>
+    <div class="q-text">"Dr. Morris — what does it look like when someone who's been told their whole life that business ownership isn't for them finally gets the map? What changes in them?"</div>
+    <div class="q-note">Let him paint the picture. Katrina reacts naturally.</div>
+  </div>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 2</div>
+    <div class="q-text">"Katrina — when you hear about this work, what resonates with you? What connects to what you're seeing in the communities you work with?"</div>
+    <div class="q-note">Let Katrina bring her own perspective. She doesn't need to be briefed — she'll find the connection.</div>
+  </div>
+
+  <div class="q-card accent-coral">
+    <div class="q-num">Question 3</div>
+    <div class="q-text">"What would change in this city — in any city — if every person who had a dream and the drive also had the map?"</div>
+    <div class="q-note">The big, hopeful question. Let them both respond. This is the clip with heart.</div>
+  </div>
+</div>
+
+<!-- ═══════════ SEG 5: PROMO ═══════════ -->
+<div id="seg5" class="tab-content">
+
+  <div class="who-banner">
+    <div class="dot" style="background:var(--gold)"></div>
+    <span>Group or individual — Rachael directs &nbsp;|&nbsp; ~5 min</span>
+  </div>
+
+  <p style="font-size:0.85rem; color:var(--mid); margin-bottom:1rem;">Clean, usable clips for Shoulders of Giants October 10 event marketing. We need at least one 30–60 second clip that makes people want to be in the room.</p>
+
+  <div class="q-card">
+    <div class="q-num">Promo Option 1 — Dr. Morris Direct</div>
+    <div class="q-text">"Dr. Morris — if you could speak directly to the people in Seattle who should be in the room on October 10 — what would you tell them?"</div>
+    <div class="q-note">Let him speak straight to camera if he's comfortable. Personal invitation from the Giant himself.</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num">Promo Option 2 — Mike or Katrina Intro</div>
+    <div class="q-text">"In one minute — tell someone who's on the fence why they need to be at Shoulders of Giants on October 10."</div>
+    <div class="q-note">Mike or Katrina selling the event. The "trust me, you want to be there" clip.</div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-num">Promo Option 3 — Group Energy</div>
+    <div class="q-text">Everyone together — a short, natural moment where the energy of the room is captured. Could be the end of a great answer, a laugh, a moment of agreement. Rachael will call it when she sees it.</div>
+    <div class="q-note">Sometimes the best promo clip isn't planned. Watch for it during the other segments too.</div>
+  </div>
+
+  <div class="note-box">
+    <h4>Promo Clip Requirements</h4>
+    <p><strong>Must mention:</strong> Shoulders of Giants, October 10, Seattle University</p>
+    <p style="margin-top:0.3rem;"><strong>Length:</strong> 30–60 seconds, clean start and end</p>
+    <p style="margin-top:0.3rem;"><strong>Tone:</strong> Personal invitation, not an ad read</p>
+  </div>
+</div>
+
+<footer>
+  <p>Shoulders of Giants — Legacy Session — Dr. Michael Morris</p>
+  <p style="margin-top:0.25rem;">April 14, 2026 &nbsp;|&nbsp; Produced by Rachael Barclay</p>
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  // find the button that matches
+  const btns = document.querySelectorAll('.tab-btn');
+  const map = { overview: 0, seg1: 1, seg2: 2, seg3: 3, seg4: 4, seg5: 5 };
+  if (map[id] !== undefined) btns[map[id]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
